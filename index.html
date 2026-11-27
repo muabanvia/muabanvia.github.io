@@ -345,19 +345,32 @@ function createOrder(){
      <div class="info">${bankRows(true,cur.code).replace(/<div class="row"><span>Nội dung CK/,`<div class="row"><span>Số tiền</span><span><b>${cur.total}</b><button class="copy" data-copy="${cur.total}">Copy</button></span></div><div class="row"><span>Nội dung CK`)}</div>
      <div class="warn">⚠️ Chuyển <b>đúng số tiền</b> và <b>đúng nội dung ${esc(cur.code)}</b>. Sau khi chuyển, chờ shop xác nhận.</div>
      <div class="warn" style="color:#bfeee0;background:#0f2e28;border-color:#1c5a4c">Hãy <b>chụp màn hình mã đơn này</b> và ảnh chuyển khoản. Shop sẽ liên hệ bạn qua <b>${esc(cur.contact)}</b> sau khi xác nhận tiền về.</div>
+     <button class="btn" style="width:100%" id="paidBtn">✅ Tôi đã chuyển khoản</button>
+   </div>`;
+}
+
+function paid(){
+  $("#dlg").innerHTML=`
+   <button class="x" data-close>×</button>
+   <div class="pay">
+     <div style="font-size:46px">✅</div>
+     <h3>Đã ghi nhận</h3>
+     <p style="color:var(--muted);margin:8px 0 14px">Cảm ơn bạn! Vui lòng chờ shop xác nhận khoản chuyển cho đơn <b style="color:var(--brand)">${esc(cur.code)}</b>. Shop sẽ liên hệ bạn qua <b>${esc(cur.contact)}</b> để bàn giao tài khoản.</p>
+     <div class="warn">Hãy lưu lại mã đơn và ảnh chuyển khoản để đối soát khi cần.</div>
      <button class="btn" style="width:100%" data-close>Đóng</button>
    </div>`;
 }
 
 /* ---- Sự kiện ---- */
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-tab],[data-buy],[data-close],[data-q],[data-copy],#createOrder");
+  const t=e.target.closest("[data-tab],[data-buy],[data-close],[data-q],[data-copy],#createOrder,#paidBtn");
   if(!t) { if(e.target.id==="modal") closeModal(); return; }
   if(t.dataset.tab){ activeTab=t.dataset.tab; renderTabs(); renderGrid(); }
   else if(t.dataset.buy) openBuy(t.dataset.buy);
   else if(t.dataset.close!==undefined) closeModal();
   else if(t.dataset.q) setQty(Number($("#qty").value)+Number(t.dataset.q));
   else if(t.id==="createOrder") createOrder();
+  else if(t.id==="paidBtn") paid();
   if(t.dataset.copy){ navigator.clipboard?.writeText(t.dataset.copy).then(()=>toast("Đã copy")).catch(()=>{}); }
 });
 document.addEventListener("input",e=>{ if(e.target.id==="qty") setQty(e.target.value); });
