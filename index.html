@@ -349,7 +349,7 @@ function paid(){
   if(ORDER_WEBHOOK && !cur.sent){
     cur.sent=true;
     fetch(ORDER_WEBHOOK,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},
-      body:JSON.stringify({code:cur.code,product:cur.p.ten,qty:cur.qty,total:cur.total,name:cur.name,contact:cur.contact,note:cur.note})}).catch(()=>{});
+      body:JSON.stringify({code:cur.code,product:cur.p.ten,qty:cur.qty,total:cur.total,name:cur.name,contact:"'"+cur.contact,note:cur.note})}).catch(()=>{});
   }
   $("#dlg").innerHTML=`
    <button class="x" data-close>×</button>
