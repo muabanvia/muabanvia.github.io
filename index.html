@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chợ Via – Via Facebook, Instagram, Threads</title>
+<meta name="description" content="Chợ mua bán Via Facebook, Via Instagram/Threads. Giao nhanh, bảo hành rõ ràng.">
+<style>
+:root{--bg:#0b1220;--panel:#121a2e;--panel2:#18223b;--line:#26324f;--text:#e8edf8;--muted:#93a0bd;--brand:#22d3a6;--brand2:#3b82f6;--warn:#f59e0b;--bad:#ef4444;--r:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-weight:800;font-size:20px;letter-spacing:.2px}
+.logo b{color:var(--brand)}
+.nav nav{display:flex;gap:18px;font-size:14px;color:var(--muted)}
+.nav nav a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;cursor:pointer;font:inherit;font-weight:600;border-radius:10px;padding:10px 16px;background:var(--brand);color:#04231b;transition:.15s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn.blue{background:var(--brand2);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.notice{background:linear-gradient(90deg,#14304a,#123a35);border-bottom:1px solid var(--line);font-size:13.5px;text-align:center;padding:8px 12px;color:#cfeee6}
+.hero{padding:46px 0 22px}
+.hero h1{font-size:clamp(26px,4.5vw,42px);margin:0 0 10px;line-height:1.15}
+.hero h1 span{color:var(--brand)}
+.hero p{color:var(--muted);max-width:620px;margin:0 0 18px}
+.badges{display:flex;flex-wrap:wrap;gap:10px}
+.badge{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--muted)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:26px 0 16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:8px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
+.tab.on{background:var(--brand);color:#04231b;border-color:var(--brand);font-weight:700}
+input,select,textarea{font:inherit;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--brand2)}
+.search{max-width:260px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(256px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px;position:relative}
+.card:hover{border-color:#37497a}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;width:fit-content}
+.tag.Facebook{background:#1d3a6b;color:#9cc3ff}
+.tag.Instagram{background:#4a2147;color:#ffb3ef}
+.tag.Threads{background:#2a2a2a;color:#e5e5e5}
+.hot{position:absolute;top:14px;right:14px;background:var(--warn);color:#2b1a00;font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px}
+.card h3{margin:0;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:13.5px;flex:1;white-space:pre-line}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.price{font-size:22px;font-weight:800;color:var(--brand)}
+.price small{font-size:12px;color:var(--muted);font-weight:500}
+.stock-ok{color:var(--brand)}.stock-low{color:var(--warn)}.stock-out{color:var(--bad)}
+.empty,.skeleton{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+section.block{padding:36px 0;border-top:1px solid var(--line);margin-top:36px}
+section.block h2{margin:0 0 16px;font-size:24px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.box h3{margin:0 0 10px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.row:last-child{border-bottom:0}
+.row span:first-child{color:var(--muted)}
+.copy{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;font-size:12px;padding:4px 8px;cursor:pointer;margin-left:8px}
+ol.steps{margin:0;padding-left:20px;color:var(--muted)}
+ol.steps li{margin:6px 0}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin:8px 0 0;font-size:14px}
+footer{border-top:1px solid var(--line);padding:26px 0 60px;color:var(--muted);font-size:13.5px;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-start;justify-content:center;padding:24px 14px;overflow:auto;z-index:50}
+.modal.open{display:flex}
+.dialog{background:var(--panel);border:1px solid var(--line);border-radius:16px;width:100%;max-width:480px;padding:22px;margin:auto}
+.dialog h3{margin:0 0 4px;font-size:20px}
+.field{margin:12px 0}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+.qty{display:flex;gap:8px;align-items:center}
+.qty button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:18px;cursor:pointer}
+.qty input{text-align:center;width:80px}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin:14px 0}
+.total span:last-child{color:var(--brand)}
+.err{color:var(--bad);font-size:13px;min-height:18px}
+.pay{text-align:center}
+.pay img{width:240px;max-width:100%;background:#fff;border-radius:12px;padding:8px}
+.pay .info{text-align:left;margin-top:12px}
+.warn{background:#3a2a07;border:1px solid #6b4b0c;color:#ffd78a;border-radius:10px;padding:10px 12px;font-size:13px;margin:12px 0;text-align:left}
+.x{float:right;background:none;border:0;color:var(--muted);font-size:24px;cursor:pointer;line-height:1}
+.float{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:30}
+.float a{background:var(--brand2);color:#fff;font-weight:700;padding:11px 16px;border-radius:999px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:#fff;color:#111;padding:9px 16px;border-radius:10px;font-size:14px;transition:.25s;z-index:99}
+.toast.on{transform:translateX(-50%) translateY(0)}
+@media(max-width:640px){.nav nav{display:none}.search{max-width:none;flex:1}}
+</style>
+</head>
+<body>
+
+<div class="notice" id="notice" hidden></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo" id="logo">Chợ <b>Via</b></a>
+    <nav>
+      <a href="#san-pham">Sản phẩm</a>
+      <a href="#thanh-toan">Thanh toán</a>
+      <a href="#bao-hanh">Bảo hành</a>
+      <a href="#faq">Hỏi đáp</a>
+    </nav>
+    <a class="btn" href="#san-pham">Mua ngay</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Mua <span>Via Facebook</span>, Instagram &amp; Threads<br>nhanh – rõ ràng – có bảo hành</h1>
+    <p>Chọn sản phẩm, chuyển khoản theo mã QR, nhận tài khoản qua kênh hỗ trợ. Giá và tồn kho cập nhật trực tiếp.</p>
+    <div class="badges">
+      <span class="badge">⚡ Giao sau khi xác nhận thanh toán</span>
+      <span class="badge">🛡️ Bảo hành theo từng loại</span>
+      <span class="badge">💬 Hỗ trợ Zalo / Telegram</span>
+    </div>
+  </div>
+
+  <div id="san-pham"></div>
+  <div class="toolbar">
+    <div class="tabs" id="tabs"></div>
+    <input class="search" id="q" placeholder="Tìm sản phẩm…" aria-label="Tìm sản phẩm">
+  </div>
+  <div class="grid" id="grid"><div class="skeleton">Đang tải sản phẩm…</div></div>
+
+  <section class="block" id="thanh-toan">
+    <h2>Thanh toán</h2>
+    <div class="cols">
+      <div class="box">
+        <h3>🏦 Chuyển khoản ngân hàng</h3>
+        <div id="bankBox"></div>
+      </div>
+      <div class="box">
+        <h3>Quy trình mua hàng</h3>
+        <ol class="steps">
+          <li>Chọn sản phẩm → bấm <b>Mua</b> → nhập liên hệ.</li>
+          <li>Hệ thống tạo <b>mã đơn</b> và mã QR chuyển khoản.</li>
+          <li>Chuyển khoản <b>đúng số tiền &amp; đúng nội dung</b>.</li>
+          <li>Bấm “Tôi đã chuyển khoản”, gửi tin nhắn xác nhận cho shop.</li>
+          <li>Nhận tài khoản qua Zalo/Telegram sau khi shop xác nhận.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="bao-hanh">
+    <h2>Chính sách bảo hành</h2>
+    <div class="cols">
+      <div class="box"><h3>Được bảo hành</h3><p style="color:var(--muted);margin:0">Tài khoản lỗi ngay khi nhận (sai thông tin đăng nhập, checkpoint lúc bàn giao) trong thời gian bảo hành ghi ở từng sản phẩm. Shop đổi tài khoản tương đương hoặc hoàn tiền.</p></div>
+      <div class="box"><h3>Không bảo hành</h3><p style="color:var(--muted);margin:0">Lỗi phát sinh do thao tác sau khi nhận: đổi thông tin sai cách, đăng nhập nhiều thiết bị/IP lạ, vi phạm chính sách nền tảng, đã đổi mật khẩu/2FA.</p></div>
+      <div class="box"><h3>Lưu ý</h3><p style="color:var(--muted);margin:0">Nên đổi mật khẩu &amp; bật 2FA ngay khi nhận. Hãy quay video lúc đăng nhập lần đầu để được hỗ trợ khi có sự cố.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <h2>Câu hỏi thường gặp</h2>
+    <details><summary>Via là gì?</summary><p>Via là tài khoản đã được tạo sẵn, bàn giao kèm thông tin đăng nhập (và 2FA nếu có) để bạn sử dụng.</p></details>
+    <details><summary>Bao lâu thì nhận được hàng?</summary><p>Thường trong vài phút sau khi shop xác nhận tiền về, trong giờ hỗ trợ. Ngoài giờ sẽ xử lý sớm nhất có thể.</p></details>
+    <details><summary>Chuyển khoản sai nội dung thì sao?</summary><p>Hãy nhắn cho shop mã đơn kèm ảnh chuyển khoản để được đối soát thủ công.</p></details>
+    <details><summary>Mua số lượng lớn có giá tốt hơn không?</summary><p>Có. Liên hệ trực tiếp qua Zalo/Telegram để nhận giá sỉ.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div id="contactLine"></div>
+    <div style="margin-top:6px">© <span id="yr"></span> <span id="shopName">Chợ Via</span>. Khách hàng tự chịu trách nhiệm tuân thủ điều khoản của Meta/nền tảng khi sử dụng tài khoản.</div>
+  </div>
+</footer>
+
+<div class="float" id="float"></div>
+
+<!-- Modal mua hàng -->
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="dialog" id="dlg"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================== CẤU HÌNH – CHỈ CẦN SỬA Ở ĐÂY ==================
+   1) Tạo Google Sheet với 2 tab: "SanPham" và "CauHinh" (xem file mau-sanpham.csv, mau-cauhinh.csv)
+   2) Chia sẻ: Share → "Anyone with the link" → Viewer
+   3) Dán ID của Sheet (đoạn giữa /d/ và /edit trong URL) vào SHEET_ID
+   Để trống SHEET_ID = web chạy bằng dữ liệu mẫu bên dưới.
+===================================================================== */
+const SHEET_ID = "";            // ví dụ: "1AbCdEfGhIjK...."
+const TAB_PRODUCTS = "SanPham";
+const TAB_CONFIG   = "CauHinh";
+const ORDER_WEBHOOK = "";       // (tuỳ chọn) URL Google Apps Script để lưu đơn vào Sheet, xem README
+
+/* ---- Dữ liệu mẫu (dùng khi chưa có SHEET_ID hoặc tải lỗi) ---- */
+const DEMO_CONFIG = {
+  ten_shop:"Chợ Via", thong_bao:"Giá và số lượng là dữ liệu mẫu – chủ shop sẽ cập nhật sau.",
+  hotline:"0900000000", zalo:"0900000000", telegram:"your_telegram", email:"support@example.com",
+  ngan_hang:"MB", ten_ngan_hang:"MB Bank (Ngân hàng Quân Đội)", so_tai_khoan:"0000000000000",
+  chu_tai_khoan:"NGUYEN VAN A", chi_nhanh:"Hà Nội", tien_to_noi_dung:"VIA", gio_ho_tro:"8:00 – 23:00 hằng ngày"
+};
+const DEMO_PRODUCTS = [
+  {id:"fb01",nhom:"Facebook",ten:"Via Facebook Việt – 2FA",mo_ta:"Tài khoản Việt, đã bật 2FA\nKèm email khôi phục\nPhù hợp chạy quảng cáo cơ bản",gia:35000,ton_kho:120,bao_hanh:"24 giờ",trang_thai:"Hiện",noi_bat:"Có"},
+  {id:"fb02",nhom:"Facebook",ten:"Via Facebook Việt cổ (2018–2021)",mo_ta:"Tài khoản cổ, có bạn bè\nĐã xác minh số điện thoại\nĐộ ổn định cao",gia:95000,ton_kho:40,bao_hanh:"3 ngày",trang_thai:"Hiện",noi_bat:""},
+  {id:"fb03",nhom:"Facebook",ten:"Via Facebook nước ngoài (Philippines)",mo_ta:"Tài khoản quốc tế, bàn giao đủ cookie\nPhù hợp seeding/quản lý page",gia:25000,ton_kho:300,bao_hanh:"12 giờ",trang_thai:"Hiện",noi_bat:""},
+  {id:"fb04",nhom:"Facebook",ten:"Via Facebook BM sẵn tài khoản QC",mo_ta:"Tài khoản có BM, sẵn tài khoản quảng cáo\nLiên hệ để xem chi tiết",gia:220000,ton_kho:8,bao_hanh:"7 ngày",trang_thai:"Hiện",noi_bat:"Có"},
+  {id:"ig01",nhom:"Instagram",ten:"Via Instagram Việt – 2FA",mo_ta:"Tài khoản Instagram Việt, đã bật 2FA\nKèm email gốc",gia:30000,ton_kho:150,bao_hanh:"24 giờ",trang_thai:"Hiện",noi_bat:""},
+  {id:"ig02",nhom:"Instagram",ten:"Via Instagram cổ có avatar & bài đăng",mo_ta:"Tài khoản đã có nội dung, nhìn như người dùng thật\nPhù hợp làm kênh bán hàng",gia:85000,ton_kho:25,bao_hanh:"3 ngày",trang_thai:"Hiện",noi_bat:"Có"},
+  {id:"th01",nhom:"Threads",ten:"Via Threads (kèm Instagram gốc)",mo_ta:"Tài khoản Threads liên kết Instagram\nĐã kích hoạt Threads sẵn",gia:40000,ton_kho:90,bao_hanh:"24 giờ",trang_thai:"Hiện",noi_bat:"Có"},
+  {id:"th02",nhom:"Threads",ten:"Via Threads cổ nhiều follow",mo_ta:"Tài khoản có sẵn follower tự nhiên\nLiên hệ để biết số lượng follower",gia:150000,ton_kho:5,bao_hanh:"7 ngày",trang_thai:"Hiện",noi_bat:""},
+];
+
+/* ================== LOGIC ================== */
+let CONFIG = {...DEMO_CONFIG}, PRODUCTS = [], activeTab = "Tất cả", search = "";
+const $ = s => document.querySelector(s);
+const fmt = n => (Number(n)||0).toLocaleString("vi-VN") + "đ";
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function parseCSV(text){
+  const rows=[];let row=[],cur="",q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=c; }
+    else if(c==='"') q=true;
+    else if(c===','){row.push(cur);cur="";}
+    else if(c==='\n'){row.push(cur);rows.push(row);row=[];cur="";}
+    else if(c!=='\r') cur+=c;
+  }
+  if(cur!==""||row.length){row.push(cur);rows.push(row);}
+  return rows.filter(r=>r.some(x=>x.trim()!==""));
+}
+const sheetURL = tab => `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tab)}`;
+async function fetchTab(tab){
+  const r = await fetch(sheetURL(tab)); if(!r.ok) throw new Error(tab);
+  return parseCSV(await r.text());
+}
+const num = v => Number(String(v??"").replace(/[^\d.-]/g,""))||0;
+
+async function load(){
+  if(!SHEET_ID){ PRODUCTS = DEMO_PRODUCTS; return; }
+  try{
+    const [pr, cf] = await Promise.all([fetchTab(TAB_PRODUCTS), fetchTab(TAB_CONFIG).catch(()=>[])]);
+    const head = pr[0].map(h=>h.trim().toLowerCase());
+    PRODUCTS = pr.slice(1).map(r=>{const o={};head.forEach((h,i)=>o[h]=(r[i]??"").trim());return o;})
+      .filter(p=>p.ten);
+    cf.forEach(r=>{ if(r[0]) CONFIG[r[0].trim()] = (r[1]??"").trim(); });
+  }catch(e){
+    console.warn("Không tải được Google Sheet, dùng dữ liệu mẫu", e);
+    PRODUCTS = DEMO_PRODUCTS;
+    toast("Không đọc được Google Sheet – đang hiện dữ liệu mẫu");
+  }
+}
+
+function applyConfig(){
+  const c=CONFIG;
+  document.title = `${c.ten_shop} – Via Facebook, Instagram, Threads`;
+  $("#logo").innerHTML = esc(c.ten_shop);
+  $("#shopName").textContent = c.ten_shop;
+  $("#yr").textContent = new Date().getFullYear();
+  if(c.thong_bao){ $("#notice").hidden=false; $("#notice").textContent=c.thong_bao; }
+  $("#bankBox").innerHTML = bankRows(true);
+  const links=[];
+  if(c.zalo) links.push(`<a href="https://zalo.me/${esc(c.zalo)}" target="_blank" rel="noopener">Zalo: ${esc(c.zalo)}</a>`);
+  if(c.telegram) links.push(`<a href="https://t.me/${esc(c.telegram.replace('@',''))}" target="_blank" rel="noopener">Telegram: @${esc(c.telegram.replace('@',''))}</a>`);
+  if(c.email) links.push(`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`);
+  if(c.gio_ho_tro) links.push(`Giờ hỗ trợ: ${esc(c.gio_ho_tro)}`);
+  $("#contactLine").innerHTML = links.join(" &nbsp;•&nbsp; ");
+  $("#float").innerHTML =
+    (c.zalo?`<a href="https://zalo.me/${esc(c.zalo)}" target="_blank" rel="noopener">💬 Zalo</a>`:"")+
+    (c.telegram?`<a href="https://t.me/${esc(c.telegram.replace('@',''))}" target="_blank" rel="noopener" style="background:#229ed9">✈️ Telegram</a>`:"");
+}
+
+function bankRows(withCopy, content){
+  const c=CONFIG;
+  const cp = v => withCopy?`<button class="copy" data-copy="${esc(v)}">Copy</button>`:"";
+  return `
+   <div class="row"><span>Ngân hàng</span><span>${esc(c.ten_ngan_hang||c.ngan_hang)}</span></div>
+   <div class="row"><span>Số tài khoản</span><span><b>${esc(c.so_tai_khoan)}</b>${cp(c.so_tai_khoan)}</span></div>
+   <div class="row"><span>Chủ tài khoản</span><span>${esc(c.chu_tai_khoan)}${cp(c.chu_tai_khoan)}</span></div>
+   ${c.chi_nhanh?`<div class="row"><span>Chi nhánh</span><span>${esc(c.chi_nhanh)}</span></div>`:""}
+   ${content?`<div class="row"><span>Nội dung CK</span><span><b>${esc(content)}</b>${cp(content)}</span></div>`:
+     `<div class="row"><span>Nội dung CK</span><span>Mã đơn (hiện sau khi bấm Mua)</span></div>`}`;
+}
+
+function renderTabs(){
+  const groups = ["Tất cả", ...new Set(PRODUCTS.filter(p=>p.trang_thai!=="Ẩn").map(p=>p.nhom))];
+  $("#tabs").innerHTML = groups.map(g=>`<button class="tab ${g===activeTab?"on":""}" data-tab="${esc(g)}">${esc(g)}</button>`).join("");
+}
+function renderGrid(){
+  const list = PRODUCTS.filter(p=>p.trang_thai!=="Ẩn")
+    .filter(p=>activeTab==="Tất cả"||p.nhom===activeTab)
+    .filter(p=>(p.ten+" "+p.mo_ta).toLowerCase().includes(search.toLowerCase()));
+  if(!list.length){ $("#grid").innerHTML='<div class="empty">Không có sản phẩm phù hợp.</div>'; return; }
+  $("#grid").innerHTML = list.map(p=>{
+    const st=num(p.ton_kho), cls= st<=0?"stock-out":st<=10?"stock-low":"stock-ok";
+    const txt = st<=0?"Hết hàng":`Còn ${st}`;
+    return `<article class="card">
+      ${p.noi_bat&&p.noi_bat!=="Không"?'<span class="hot">HOT</span>':""}
+      <span class="tag ${esc(p.nhom)}">${esc(p.nhom)}</span>
+      <h3>${esc(p.ten)}</h3>
+      <p>${esc(p.mo_ta)}</p>
+      <div class="meta"><span>Bảo hành: ${esc(p.bao_hanh||"—")}</span><span class="${cls}">${txt}</span></div>
+      <div class="price">${fmt(num(p.gia))} <small>/ tài khoản</small></div>
+      <button class="btn" data-buy="${esc(p.id||p.ten)}" ${st<=0?"disabled":""}>${st<=0?"Hết hàng":"Mua"}</button>
+    </article>`;
+  }).join("");
+}
+
+/* ---- Mua hàng ---- */
+let cur=null;
+const findP = id => PRODUCTS.find(p=>(p.id||p.ten)===id);
+function openBuy(id){
+  const p=findP(id); if(!p) return;
+  cur={p,qty:1};
+  $("#dlg").innerHTML=`
+   <button class="x" data-close>×</button>
+   <h3>${esc(p.ten)}</h3>
+   <div style="color:var(--muted);font-size:13px">Đơn giá ${fmt(num(p.gia))} • Bảo hành ${esc(p.bao_hanh||"—")}</div>
+   <div class="field"><label>Số lượng (tối đa ${num(p.ton_kho)})</label>
+     <div class="qty"><button data-q="-1">−</button><input id="qty" type="number" min="1" max="${num(p.ton_kho)}" value="1"><button data-q="1">+</button></div></div>
+   <div class="field"><label>Tên của bạn</label><input id="cName" placeholder="Nguyễn Văn A" autocomplete="name"></div>
+   <div class="field"><label>Zalo / Telegram / SĐT để nhận hàng *</label><input id="cContact" placeholder="Ví dụ: 0900000000 hoặc @username"></div>
+   <div class="field"><label>Ghi chú (tuỳ chọn)</label><textarea id="cNote" rows="2"></textarea></div>
+   <div class="total"><span>Tổng tiền</span><span id="tot">${fmt(num(p.gia))}</span></div>
+   <div class="err" id="err"></div>
+   <button class="btn" style="width:100%" id="createOrder">Tạo đơn &amp; thanh toán</button>`;
+  $("#modal").classList.add("open");
+}
+function setQty(v){
+  const max=num(cur.p.ton_kho); v=Math.max(1,Math.min(max,Math.floor(Number(v))||1));
+  cur.qty=v; $("#qty").value=v; $("#tot").textContent=fmt(num(cur.p.gia)*v);
+}
+function genCode(){
+  const d=new Date(), r=Math.random().toString(36).slice(2,6).toUpperCase();
+  return `${(CONFIG.tien_to_noi_dung||"VIA").replace(/[^A-Za-z0-9]/g,"").toUpperCase()}${String(d.getDate()).padStart(2,"0")}${String(d.getMonth()+1).padStart(2,"0")}${r}`;
+}
+function createOrder(){
+  const contact=$("#cContact").value.trim();
+  if(contact.length<5){ $("#err").textContent="Vui lòng nhập Zalo/Telegram/SĐT để nhận hàng."; return; }
+  cur.name=$("#cName").value.trim(); cur.contact=contact; cur.note=$("#cNote").value.trim();
+  cur.code=genCode(); cur.total=num(cur.p.gia)*cur.qty;
+  if(ORDER_WEBHOOK){
+    fetch(ORDER_WEBHOOK,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},
+      body:JSON.stringify({time:new Date().toISOString(),code:cur.code,product:cur.p.ten,qty:cur.qty,total:cur.total,name:cur.name,contact:cur.contact,note:cur.note})}).catch(()=>{});
+  }
+  const c=CONFIG;
+  const qr = c.ngan_hang && c.so_tai_khoan
+    ? `https://img.vietqr.io/image/${encodeURIComponent(c.ngan_hang)}-${encodeURIComponent(c.so_tai_khoan)}-compact2.png?amount=${cur.total}&addInfo=${encodeURIComponent(cur.code)}&accountName=${encodeURIComponent(c.chu_tai_khoan||"")}` : "";
+  const msg = `Đơn ${cur.code}: ${cur.qty} x ${cur.p.ten} = ${fmt(cur.total)}. Liên hệ: ${cur.contact}. Tôi đã chuyển khoản.`;
+  const zalo = c.zalo?`https://zalo.me/${c.zalo}`:"", tg = c.telegram?`https://t.me/${c.telegram.replace('@','')}?text=${encodeURIComponent(msg)}`:"";
+  $("#dlg").innerHTML=`
+   <button class="x" data-close>×</button>
+   <div class="pay">
+     <h3>Thanh toán đơn <span style="color:var(--brand)">${esc(cur.code)}</span></h3>
+     <div style="color:var(--muted);font-size:13px">${cur.qty} × ${esc(cur.p.ten)}</div>
+     <div class="total" style="justify-content:center;gap:10px"><span>Cần chuyển:</span><span>${fmt(cur.total)}</span></div>
+     ${qr?`<img src="${qr}" alt="QR chuyển khoản" onerror="this.style.display='none'">`:""}
+     <div class="info">${bankRows(true,cur.code).replace(/<div class="row"><span>Nội dung CK/,`<div class="row"><span>Số tiền</span><span><b>${cur.total}</b><button class="copy" data-copy="${cur.total}">Copy</button></span></div><div class="row"><span>Nội dung CK`)}</div>
+     <div class="warn">⚠️ Chuyển <b>đúng số tiền</b> và <b>đúng nội dung ${esc(cur.code)}</b>. Sau đó bấm nút bên dưới để báo cho shop.</div>
+     ${tg?`<a class="btn blue" style="width:100%;margin-bottom:8px" href="${tg}" target="_blank" rel="noopener">✈️ Tôi đã chuyển khoản – báo qua Telegram</a>`:""}
+     ${zalo?`<a class="btn ghost" style="width:100%" href="${zalo}" target="_blank" rel="noopener" data-copy="${esc(msg)}">💬 Báo qua Zalo (tự copy tin nhắn)</a>`:""}
+   </div>`;
+}
+
+/* ---- Sự kiện ---- */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-tab],[data-buy],[data-close],[data-q],[data-copy],#createOrder");
+  if(!t) { if(e.target.id==="modal") closeModal(); return; }
+  if(t.dataset.tab){ activeTab=t.dataset.tab; renderTabs(); renderGrid(); }
+  else if(t.dataset.buy) openBuy(t.dataset.buy);
+  else if(t.dataset.close!==undefined) closeModal();
+  else if(t.dataset.q) setQty(Number($("#qty").value)+Number(t.dataset.q));
+  else if(t.id==="createOrder") createOrder();
+  if(t.dataset.copy){ navigator.clipboard?.writeText(t.dataset.copy).then(()=>toast("Đã copy")).catch(()=>{}); }
+});
+document.addEventListener("input",e=>{ if(e.target.id==="qty") setQty(e.target.value); });
+$("#q").addEventListener("input",e=>{search=e.target.value;renderGrid();});
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeModal(); });
+function closeModal(){ $("#modal").classList.remove("open"); }
+let tt; function toast(m){const el=$("#toast");el.textContent=m;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),1800);}
+
+(async function init(){
+  await load(); applyConfig(); renderTabs(); renderGrid();
+})();
+</script>
+</body>
+</html>
