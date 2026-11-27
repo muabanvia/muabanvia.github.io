@@ -111,11 +111,11 @@ footer{border-top:1px solid var(--line);padding:26px 0 60px;color:var(--muted);f
 <main class="wrap">
   <div class="hero">
     <h1>Mua <span>Via Facebook</span>, Instagram &amp; Threads<br>nhanh – rõ ràng – có bảo hành</h1>
-    <p>Chọn sản phẩm, chuyển khoản theo mã QR, nhận tài khoản qua kênh hỗ trợ. Giá và tồn kho cập nhật trực tiếp.</p>
+    <p>Chọn sản phẩm, chuyển khoản theo mã QR, nhận tài khoản sau khi shop xác nhận. Giá và tồn kho cập nhật trực tiếp.</p>
     <div class="badges">
       <span class="badge">⚡ Giao sau khi xác nhận thanh toán</span>
       <span class="badge">🛡️ Bảo hành theo từng loại</span>
-      <span class="badge">💬 Hỗ trợ Zalo / Telegram</span>
+      <span class="badge">💬 Hỗ trợ sau bán hàng</span>
     </div>
   </div>
 
@@ -139,8 +139,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 60px;color:var(--muted);f
           <li>Chọn sản phẩm → bấm <b>Mua</b> → nhập liên hệ.</li>
           <li>Hệ thống tạo <b>mã đơn</b> và mã QR chuyển khoản.</li>
           <li>Chuyển khoản <b>đúng số tiền &amp; đúng nội dung</b>.</li>
-          <li>Bấm “Tôi đã chuyển khoản”, gửi tin nhắn xác nhận cho shop.</li>
-          <li>Nhận tài khoản qua Zalo/Telegram sau khi shop xác nhận.</li>
+          <li>Lưu lại <b>mã đơn</b> và ảnh chuyển khoản.</li>
+          <li>Shop xác nhận tiền về và liên hệ bạn theo thông tin đã nhập để bàn giao tài khoản.</li>
         </ol>
       </div>
     </div>
@@ -159,8 +159,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 60px;color:var(--muted);f
     <h2>Câu hỏi thường gặp</h2>
     <details><summary>Via là gì?</summary><p>Via là tài khoản đã được tạo sẵn, bàn giao kèm thông tin đăng nhập (và 2FA nếu có) để bạn sử dụng.</p></details>
     <details><summary>Bao lâu thì nhận được hàng?</summary><p>Thường trong vài phút sau khi shop xác nhận tiền về, trong giờ hỗ trợ. Ngoài giờ sẽ xử lý sớm nhất có thể.</p></details>
-    <details><summary>Chuyển khoản sai nội dung thì sao?</summary><p>Hãy nhắn cho shop mã đơn kèm ảnh chuyển khoản để được đối soát thủ công.</p></details>
-    <details><summary>Mua số lượng lớn có giá tốt hơn không?</summary><p>Có. Liên hệ trực tiếp qua Zalo/Telegram để nhận giá sỉ.</p></details>
+    <details><summary>Chuyển khoản sai nội dung thì sao?</summary><p>Hãy giữ lại mã đơn và ảnh chuyển khoản để được đối soát thủ công.</p></details>
+    <details><summary>Mua số lượng lớn có giá tốt hơn không?</summary><p>Có. Ghi rõ số lượng cần mua trong phần ghi chú khi đặt đơn để nhận giá sỉ.</p></details>
   </section>
 </main>
 
@@ -171,7 +171,6 @@ footer{border-top:1px solid var(--line);padding:26px 0 60px;color:var(--muted);f
   </div>
 </footer>
 
-<div class="float" id="float"></div>
 
 <!-- Modal mua hàng -->
 <div class="modal" id="modal" role="dialog" aria-modal="true">
@@ -193,9 +192,9 @@ const ORDER_WEBHOOK = "";       // (tuỳ chọn) URL Google Apps Script để l
 
 /* ---- Dữ liệu mẫu (dùng khi chưa có SHEET_ID hoặc tải lỗi) ---- */
 const DEMO_CONFIG = {
-  ten_shop:"Chợ Via", thong_bao:"Giá và số lượng cập nhật theo ngày.",
-  ngan_hang:"TCB", ten_ngan_hang:"Techcombank", so_tai_khoan:"601674251104",
-  chu_tai_khoan:"NGUYEN DUC CUONG", chi_nhanh:"Hội Sở", tien_to_noi_dung:"VIA", gio_ho_tro:"8:00 – 23:00 hằng ngày"
+  ten_shop:"Chợ Via", thong_bao:"Giá và số lượng là dữ liệu mẫu – chủ shop sẽ cập nhật sau.",
+  ngan_hang:"MB", ten_ngan_hang:"MB Bank (Ngân hàng Quân Đội)", so_tai_khoan:"0000000000000",
+  chu_tai_khoan:"NGUYEN VAN A", chi_nhanh:"Hà Nội", tien_to_noi_dung:"VIA", gio_ho_tro:"8:00 – 23:00 hằng ngày"
 };
 const DEMO_PRODUCTS = [
   {id:"fb01",nhom:"Facebook",ten:"Via Facebook Việt – 2FA",mo_ta:"Tài khoản Việt, đã bật 2FA\nKèm email khôi phục\nPhù hợp chạy quảng cáo cơ bản",gia:35000,ton_kho:120,bao_hanh:"24 giờ",trang_thai:"Hiện",noi_bat:"Có"},
@@ -257,15 +256,7 @@ function applyConfig(){
   $("#yr").textContent = new Date().getFullYear();
   if(c.thong_bao){ $("#notice").hidden=false; $("#notice").textContent=c.thong_bao; }
   $("#bankBox").innerHTML = bankRows(true);
-  const links=[];
-  if(c.zalo) links.push(`<a href="https://zalo.me/${esc(c.zalo)}" target="_blank" rel="noopener">Zalo: ${esc(c.zalo)}</a>`);
-  if(c.telegram) links.push(`<a href="https://t.me/${esc(c.telegram.replace('@',''))}" target="_blank" rel="noopener">Telegram: @${esc(c.telegram.replace('@',''))}</a>`);
-  if(c.email) links.push(`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`);
-  if(c.gio_ho_tro) links.push(`Giờ hỗ trợ: ${esc(c.gio_ho_tro)}`);
-  $("#contactLine").innerHTML = links.join(" &nbsp;•&nbsp; ");
-  $("#float").innerHTML =
-    (c.zalo?`<a href="https://zalo.me/${esc(c.zalo)}" target="_blank" rel="noopener">💬 Zalo</a>`:"")+
-    (c.telegram?`<a href="https://t.me/${esc(c.telegram.replace('@',''))}" target="_blank" rel="noopener" style="background:#229ed9">✈️ Telegram</a>`:"");
+  $("#contactLine").innerHTML = c.gio_ho_tro ? `Giờ hỗ trợ: ${esc(c.gio_ho_tro)}` : "";
 }
 
 function bankRows(withCopy, content){
@@ -344,8 +335,6 @@ function createOrder(){
   const c=CONFIG;
   const qr = c.ngan_hang && c.so_tai_khoan
     ? `https://img.vietqr.io/image/${encodeURIComponent(c.ngan_hang)}-${encodeURIComponent(c.so_tai_khoan)}-compact2.png?amount=${cur.total}&addInfo=${encodeURIComponent(cur.code)}&accountName=${encodeURIComponent(c.chu_tai_khoan||"")}` : "";
-  const msg = `Đơn ${cur.code}: ${cur.qty} x ${cur.p.ten} = ${fmt(cur.total)}. Liên hệ: ${cur.contact}. Tôi đã chuyển khoản.`;
-  const zalo = c.zalo?`https://zalo.me/${c.zalo}`:"", tg = c.telegram?`https://t.me/${c.telegram.replace('@','')}?text=${encodeURIComponent(msg)}`:"";
   $("#dlg").innerHTML=`
    <button class="x" data-close>×</button>
    <div class="pay">
@@ -354,9 +343,9 @@ function createOrder(){
      <div class="total" style="justify-content:center;gap:10px"><span>Cần chuyển:</span><span>${fmt(cur.total)}</span></div>
      ${qr?`<img src="${qr}" alt="QR chuyển khoản" onerror="this.style.display='none'">`:""}
      <div class="info">${bankRows(true,cur.code).replace(/<div class="row"><span>Nội dung CK/,`<div class="row"><span>Số tiền</span><span><b>${cur.total}</b><button class="copy" data-copy="${cur.total}">Copy</button></span></div><div class="row"><span>Nội dung CK`)}</div>
-     <div class="warn">⚠️ Chuyển <b>đúng số tiền</b> và <b>đúng nội dung ${esc(cur.code)}</b>. Sau đó bấm nút bên dưới để báo cho shop.</div>
-     ${tg?`<a class="btn blue" style="width:100%;margin-bottom:8px" href="${tg}" target="_blank" rel="noopener">✈️ Tôi đã chuyển khoản – báo qua Telegram</a>`:""}
-     ${zalo?`<a class="btn ghost" style="width:100%" href="${zalo}" target="_blank" rel="noopener" data-copy="${esc(msg)}">💬 Báo qua Zalo (tự copy tin nhắn)</a>`:""}
+     <div class="warn">⚠️ Chuyển <b>đúng số tiền</b> và <b>đúng nội dung ${esc(cur.code)}</b>. Sau khi chuyển, chờ shop xác nhận.</div>
+     <div class="warn" style="color:#bfeee0;background:#0f2e28;border-color:#1c5a4c">Hãy <b>chụp màn hình mã đơn này</b> và ảnh chuyển khoản. Shop sẽ liên hệ bạn qua <b>${esc(cur.contact)}</b> sau khi xác nhận tiền về.</div>
+     <button class="btn" style="width:100%" data-close>Đóng</button>
    </div>`;
 }
 
