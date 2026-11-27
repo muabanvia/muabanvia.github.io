@@ -188,7 +188,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 60px;color:var(--muted);f
 const SHEET_ID = "1QgDPaIovcXdjzNuIoOBnJmpUoLjVjCG9IhE8Uy4TbnA";            // ví dụ: "1AbCdEfGhIjK...."
 const TAB_PRODUCTS = "SanPham";
 const TAB_CONFIG   = "CauHinh";
-const ORDER_WEBHOOK = "";       // (tuỳ chọn) URL Google Apps Script để lưu đơn vào Sheet, xem README
+const ORDER_WEBHOOK = "https://script.google.com/macros/s/AKfycbx6UcqGlGc_ALpaWvI2QetPv1nAXtMHNsW8wpLcyUpNGrw6gRNY5iHaA5BoaQuq5ux3wQ/exec";       // (tuỳ chọn) URL Google Apps Script để lưu đơn vào Sheet, xem README
 
 /* ---- Dữ liệu mẫu (dùng khi chưa có SHEET_ID hoặc tải lỗi) ---- */
 const DEMO_CONFIG = {
@@ -328,10 +328,6 @@ function createOrder(){
   if(contact.length<5){ $("#err").textContent="Vui lòng nhập Zalo/Telegram/SĐT để nhận hàng."; return; }
   cur.name=$("#cName").value.trim(); cur.contact=contact; cur.note=$("#cNote").value.trim();
   cur.code=genCode(); cur.total=num(cur.p.gia)*cur.qty;
-  if(ORDER_WEBHOOK){
-    fetch(ORDER_WEBHOOK,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},
-      body:JSON.stringify({time:new Date().toISOString(),code:cur.code,product:cur.p.ten,qty:cur.qty,total:cur.total,name:cur.name,contact:cur.contact,note:cur.note})}).catch(()=>{});
-  }
   const c=CONFIG;
   const qr = c.ngan_hang && c.so_tai_khoan
     ? `https://img.vietqr.io/image/${encodeURIComponent(c.ngan_hang)}-${encodeURIComponent(c.so_tai_khoan)}-compact2.png?amount=${cur.total}&addInfo=${encodeURIComponent(cur.code)}&accountName=${encodeURIComponent(c.chu_tai_khoan||"")}` : "";
@@ -350,6 +346,11 @@ function createOrder(){
 }
 
 function paid(){
+  if(ORDER_WEBHOOK && !cur.sent){
+    cur.sent=true;
+    fetch(ORDER_WEBHOOK,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},
+      body:JSON.stringify({code:cur.code,product:cur.p.ten,qty:cur.qty,total:cur.total,name:cur.name,contact:cur.contact,note:cur.note})}).catch(()=>{});
+  }
   $("#dlg").innerHTML=`
    <button class="x" data-close>×</button>
    <div class="pay">
