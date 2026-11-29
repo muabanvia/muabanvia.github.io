@@ -188,6 +188,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 60px;color:var(--muted);f
 const SHEET_ID = "1QgDPaIovcXdjzNuIoOBnJmpUoLjVjCG9IhE8Uy4TbnA";            // ví dụ: "1AbCdEfGhIjK...."
 const TAB_PRODUCTS = "SanPham";
 const TAB_CONFIG   = "CauHinh";
+const TAB_OPTIONS  = "TuyChon";   // tuỳ chọn cho nhóm Tool / Proxy
 const ORDER_WEBHOOK = "https://script.google.com/macros/s/AKfycbx6UcqGlGc_ALpaWvI2QetPv1nAXtMHNsW8wpLcyUpNGrw6gRNY5iHaA5BoaQuq5ux3wQ/exec";       // (tuỳ chọn) URL Google Apps Script để lưu đơn vào Sheet, xem README
 
 /* ---- Dữ liệu mẫu (dùng khi chưa có SHEET_ID hoặc tải lỗi) ---- */
@@ -205,10 +206,26 @@ const DEMO_PRODUCTS = [
   {id:"ig02",nhom:"Instagram",ten:"Via Instagram cổ có avatar & bài đăng",mo_ta:"Tài khoản đã có nội dung, nhìn như người dùng thật\nPhù hợp làm kênh bán hàng",gia:85000,ton_kho:25,bao_hanh:"3 ngày",trang_thai:"Hiện",noi_bat:"Có"},
   {id:"th01",nhom:"Threads",ten:"Via Threads (kèm Instagram gốc)",mo_ta:"Tài khoản Threads liên kết Instagram\nĐã kích hoạt Threads sẵn",gia:40000,ton_kho:90,bao_hanh:"24 giờ",trang_thai:"Hiện",noi_bat:"Có"},
   {id:"th02",nhom:"Threads",ten:"Via Threads cổ nhiều follow",mo_ta:"Tài khoản có sẵn follower tự nhiên\nLiên hệ để biết số lượng follower",gia:150000,ton_kho:5,bao_hanh:"7 ngày",trang_thai:"Hiện",noi_bat:""},
+  {id:"tool1",nhom:"Tool",ten:"Phần mềm nuôi nick Threads",mo_ta:"Nuôi hàng loạt nick Threads\nGắn proxy riêng từng profile",gia:4000000,ton_kho:1,bao_hanh:"",trang_thai:"Hiện",noi_bat:"Có"},
+  {id:"proxy1",nhom:"Proxy",ten:"Proxy IPv4 tĩnh ISP: Việt Nam & Mỹ",mo_ta:"IPv4 tĩnh, ISP dân cư\nHỗ trợ HTTP / SOCKS5",gia:6000,ton_kho:23,bao_hanh:"",trang_thai:"Hiện",noi_bat:""},
+];
+const DEMO_OPTIONS = [
+  {sp_id:"tool1",nhom:"thoi_han",nhan:"30 ngày",gia:4000000,gia_tri:30,ton_kho:""},
+  {sp_id:"tool1",nhom:"thoi_han",nhan:"90 ngày",gia:10000000,gia_tri:90,ton_kho:""},
+  {sp_id:"tool1",nhom:"thoi_han",nhan:"365 ngày",gia:30000000,gia_tri:365,ton_kho:""},
+  {sp_id:"proxy1",nhom:"loai",nhan:"VN_ISP Dân Cư",gia:6000,gia_tri:"",ton_kho:21},
+  {sp_id:"proxy1",nhom:"loai",nhan:"US_ISP Dân Cư",gia:8000,gia_tri:"",ton_kho:2},
+  {sp_id:"proxy1",nhom:"giao_thuc",nhan:"HTTP",gia:"",gia_tri:"",ton_kho:""},
+  {sp_id:"proxy1",nhom:"giao_thuc",nhan:"SOCKS5",gia:"",gia_tri:"",ton_kho:""},
+  {sp_id:"proxy1",nhom:"ngay",nhan:"1 ngày",gia:"",gia_tri:1,ton_kho:""},
+  {sp_id:"proxy1",nhom:"ngay",nhan:"3 ngày",gia:"",gia_tri:3,ton_kho:""},
+  {sp_id:"proxy1",nhom:"ngay",nhan:"7 ngày",gia:"",gia_tri:7,ton_kho:""},
+  {sp_id:"proxy1",nhom:"ngay",nhan:"15 ngày",gia:"",gia_tri:15,ton_kho:""},
+  {sp_id:"proxy1",nhom:"ngay",nhan:"30 ngày",gia:"",gia_tri:30,ton_kho:""},
 ];
 
 /* ================== LOGIC ================== */
-let CONFIG = {...DEMO_CONFIG}, PRODUCTS = [], activeTab = "Tất cả", search = "";
+let CONFIG = {...DEMO_CONFIG}, PRODUCTS = [], OPTIONS = [], activeTab = "Tất cả", search = "";
 const $ = s => document.querySelector(s);
 const fmt = n => (Number(n)||0).toLocaleString("vi-VN") + "đ";
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -234,16 +251,18 @@ async function fetchTab(tab){
 const num = v => Number(String(v??"").replace(/[^\d.-]/g,""))||0;
 
 async function load(){
-  if(!SHEET_ID){ PRODUCTS = DEMO_PRODUCTS; return; }
+  if(!SHEET_ID){ PRODUCTS = DEMO_PRODUCTS; OPTIONS = DEMO_OPTIONS; return; }
   try{
-    const [pr, cf] = await Promise.all([fetchTab(TAB_PRODUCTS), fetchTab(TAB_CONFIG).catch(()=>[])]);
+    const [pr, cf, op] = await Promise.all([fetchTab(TAB_PRODUCTS), fetchTab(TAB_CONFIG).catch(()=>[]), fetchTab(TAB_OPTIONS).catch(()=>[])]);
     const head = pr[0].map(h=>h.trim().toLowerCase());
     PRODUCTS = pr.slice(1).map(r=>{const o={};head.forEach((h,i)=>o[h]=(r[i]??"").trim());return o;})
       .filter(p=>p.ten);
+    if(op.length>1){ const oh=op[0].map(h=>h.trim().toLowerCase());
+      OPTIONS = op.slice(1).map(r=>{const o={};oh.forEach((h,i)=>o[h]=(r[i]??"").trim());return o;}).filter(o=>o.sp_id&&o.nhan); }
     cf.forEach(r=>{ if(r[0]) CONFIG[r[0].trim()] = (r[1]??"").trim(); });
   }catch(e){
     console.warn("Không tải được Google Sheet, dùng dữ liệu mẫu", e);
-    PRODUCTS = DEMO_PRODUCTS;
+    PRODUCTS = DEMO_PRODUCTS; OPTIONS = DEMO_OPTIONS;
     toast("Không đọc được Google Sheet – đang hiện dữ liệu mẫu");
   }
 }
@@ -271,6 +290,19 @@ function bankRows(withCopy, content){
      `<div class="row"><span>Nội dung CK</span><span>Mã đơn (hiện sau khi bấm Mua)</span></div>`}`;
 }
 
+const optsOf=(id,g)=>OPTIONS.filter(o=>o.sp_id===id&&o.nhom===g);
+function kindOf(p){
+  const n=(p.nhom||"").trim().toLowerCase();
+  if(n==="tool" && optsOf(p.id,"thoi_han").length) return "tool";
+  if(n==="proxy" && optsOf(p.id,"loai").length && optsOf(p.id,"ngay").length) return "proxy";
+  return "acc";
+}
+function cardInfo(p){
+  const k=kindOf(p);
+  if(k==="tool"){ const o=optsOf(p.id,"thoi_han"); return {price:"Từ "+fmt(Math.min(...o.map(x=>num(x.gia)))),unit:"/ gói",stock:num(p.ton_kho),btn:"Chọn gói"}; }
+  if(k==="proxy"){ const o=optsOf(p.id,"loai"); return {price:"Từ "+fmt(Math.min(...o.map(x=>num(x.gia)))),unit:"/ proxy / ngày",stock:o.reduce((a,x)=>a+num(x.ton_kho),0),btn:"Chọn cấu hình"}; }
+  return {price:fmt(num(p.gia)),unit:"/ tài khoản",stock:num(p.ton_kho),btn:"Mua"};
+}
 function renderTabs(){
   const groups = ["Tất cả", ...new Set(PRODUCTS.filter(p=>p.trang_thai!=="Ẩn").map(p=>p.nhom))];
   $("#tabs").innerHTML = groups.map(g=>`<button class="tab ${g===activeTab?"on":""}" data-tab="${esc(g)}">${esc(g)}</button>`).join("");
@@ -281,16 +313,16 @@ function renderGrid(){
     .filter(p=>(p.ten+" "+p.mo_ta).toLowerCase().includes(search.toLowerCase()));
   if(!list.length){ $("#grid").innerHTML='<div class="empty">Không có sản phẩm phù hợp.</div>'; return; }
   $("#grid").innerHTML = list.map(p=>{
-    const st=num(p.ton_kho), cls= st<=0?"stock-out":st<=10?"stock-low":"stock-ok";
+    const ci=cardInfo(p), st=ci.stock, cls= st<=0?"stock-out":st<=10?"stock-low":"stock-ok";
     const txt = st<=0?"Hết hàng":`Còn ${st}`;
     return `<article class="card">
       ${p.noi_bat&&p.noi_bat!=="Không"?'<span class="hot">HOT</span>':""}
       <span class="tag ${esc(p.nhom)}">${esc(p.nhom)}</span>
       <h3>${esc(p.ten)}</h3>
       <p>${esc(p.mo_ta)}</p>
-      <div class="meta"><span>Bảo hành: ${esc(p.bao_hanh||"—")}</span><span class="${cls}">${txt}</span></div>
-      <div class="price">${fmt(num(p.gia))} <small>/ tài khoản</small></div>
-      <button class="btn" data-buy="${esc(p.id||p.ten)}" ${st<=0?"disabled":""}>${st<=0?"Hết hàng":"Mua"}</button>
+      <div class="meta"><span>${p.bao_hanh?"Bảo hành: "+esc(p.bao_hanh):"&nbsp;"}</span><span class="${cls}">${txt}</span></div>
+      <div class="price">${ci.price} <small>${ci.unit}</small></div>
+      <button class="btn" data-buy="${esc(p.id||p.ten)}" ${st<=0?"disabled":""}>${st<=0?"Hết hàng":ci.btn}</button>
     </article>`;
   }).join("");
 }
@@ -298,26 +330,50 @@ function renderGrid(){
 /* ---- Mua hàng ---- */
 let cur=null;
 const findP = id => PRODUCTS.find(p=>(p.id||p.ten)===id);
+function calc(){
+  const p=cur.p,k=cur.kind,q=cur.qty;
+  if(k==="tool"){ const o=optsOf(p.id,"thoi_han")[cur.th]; return {total:num(o.gia)*q,desc:"Thời hạn: "+o.nhan,max:num(p.ton_kho)}; }
+  if(k==="proxy"){
+    const l=optsOf(p.id,"loai")[cur.loai], g=optsOf(p.id,"giao_thuc")[cur.gt], n=optsOf(p.id,"ngay")[cur.ngay];
+    return {total:num(l.gia)*num(n.gia_tri)*q,desc:`Loại: ${l.nhan} | Giao thức: ${g?g.nhan:"—"} | Sử dụng: ${n.nhan}`,max:num(l.ton_kho)};
+  }
+  return {total:num(p.gia)*q,desc:"",max:num(p.ton_kho)};
+}
+function sel(id,label,list,fn){
+  return `<div class="field"><label>${label}</label><select id="${id}">${list.map((o,i)=>`<option value="${i}">${esc(fn(o))}</option>`).join("")}</select></div>`;
+}
+function rndPw(){ const c="abcdefghjkmnpqrstuvwxyz23456789"; let r=""; for(let i=0;i<8;i++) r+=c[Math.floor(Math.random()*c.length)]; return r; }
 function openBuy(id){
   const p=findP(id); if(!p) return;
-  cur={p,qty:1};
+  const k=kindOf(p);
+  cur={p,qty:1,kind:k,th:0,loai:0,gt:0,ngay:0};
+  let opts="";
+  if(k==="tool") opts=sel("selTh","Thời hạn sử dụng",optsOf(p.id,"thoi_han"),o=>`${o.nhan} – ${fmt(num(o.gia))}`);
+  if(k==="proxy"){
+    opts=sel("selLoai","Loại",optsOf(p.id,"loai"),o=>`${o.nhan} (Kho: ${num(o.ton_kho)}) – ${fmt(num(o.gia))}/ngày`)
+        +(optsOf(p.id,"giao_thuc").length?sel("selGt","Giao thức",optsOf(p.id,"giao_thuc"),o=>o.nhan):"")
+        +sel("selNgay","Ngày sử dụng",optsOf(p.id,"ngay"),o=>o.nhan)
+        +`<div class="field"><label>Mật khẩu proxy</label><input id="pw" value="${rndPw()}" maxlength="24" autocomplete="off"></div>`;
+  }
+  const r=calc();
   $("#dlg").innerHTML=`
    <button class="x" data-close>×</button>
    <h3>${esc(p.ten)}</h3>
-   <div style="color:var(--muted);font-size:13px">Đơn giá ${fmt(num(p.gia))} • Bảo hành ${esc(p.bao_hanh||"—")}</div>
-   <div class="field"><label>Số lượng (tối đa ${num(p.ton_kho)})</label>
-     <div class="qty"><button data-q="-1">−</button><input id="qty" type="number" min="1" max="${num(p.ton_kho)}" value="1"><button data-q="1">+</button></div></div>
+   ${k==="acc"?`<div style="color:var(--muted);font-size:13px">Đơn giá ${fmt(num(p.gia))} • Bảo hành ${esc(p.bao_hanh||"—")}</div>`:`<div style="color:var(--muted);font-size:13px;white-space:pre-line">${esc(p.mo_ta)}</div>`}
+   ${opts}
+   <div class="field"><label>Số lượng (tối đa <span id="maxq">${r.max}</span>)</label>
+     <div class="qty"><button data-q="-1">−</button><input id="qty" type="number" min="1" max="${r.max}" value="1"><button data-q="1">+</button></div></div>
    <div class="field"><label>Tên của bạn</label><input id="cName" placeholder="Nguyễn Văn A" autocomplete="name"></div>
    <div class="field"><label>Zalo / Telegram / SĐT để nhận hàng *</label><input id="cContact" placeholder="Ví dụ: 0900000000 hoặc @username"></div>
    <div class="field"><label>Ghi chú (tuỳ chọn)</label><textarea id="cNote" rows="2"></textarea></div>
-   <div class="total"><span>Tổng tiền</span><span id="tot">${fmt(num(p.gia))}</span></div>
+   <div class="total"><span>Tổng tiền</span><span id="tot">${fmt(r.total)}</span></div>
    <div class="err" id="err"></div>
    <button class="btn" style="width:100%" id="createOrder">Tạo đơn &amp; thanh toán</button>`;
   $("#modal").classList.add("open");
 }
 function setQty(v){
-  const max=num(cur.p.ton_kho); v=Math.max(1,Math.min(max,Math.floor(Number(v))||1));
-  cur.qty=v; $("#qty").value=v; $("#tot").textContent=fmt(num(cur.p.gia)*v);
+  const max=calc().max; v=Math.max(1,Math.min(Math.max(max,1),Math.floor(Number(v))||1));
+  cur.qty=v; $("#qty").value=v; $("#qty").max=max; $("#maxq").textContent=max; $("#tot").textContent=fmt(calc().total);
 }
 function genCode(){
   const d=new Date(), r=Math.random().toString(36).slice(2,6).toUpperCase();
@@ -327,7 +383,10 @@ function createOrder(){
   const contact=$("#cContact").value.trim();
   if(contact.length<5){ $("#err").textContent="Vui lòng nhập Zalo/Telegram/SĐT để nhận hàng."; return; }
   cur.name=$("#cName").value.trim(); cur.contact=contact; cur.note=$("#cNote").value.trim();
-  cur.code=genCode(); cur.total=num(cur.p.gia)*cur.qty;
+  const r=calc(); cur.total=r.total; cur.desc=r.desc;
+  if(cur.kind==="proxy"){ const pw=($("#pw").value||"").trim(); if(!pw){ $("#err").textContent="Vui lòng nhập mật khẩu proxy."; return; } cur.desc+=" | Mật khẩu proxy: "+pw; }
+  if(cur.qty>r.max){ $("#err").textContent="Số lượng vượt quá tồn kho."; return; }
+  cur.code=genCode();
   const c=CONFIG;
   const qr = c.ngan_hang && c.so_tai_khoan
     ? `https://img.vietqr.io/image/${encodeURIComponent(c.ngan_hang)}-${encodeURIComponent(c.so_tai_khoan)}-compact2.png?amount=${cur.total}&addInfo=${encodeURIComponent(cur.code)}&accountName=${encodeURIComponent(c.chu_tai_khoan||"")}` : "";
@@ -335,7 +394,7 @@ function createOrder(){
    <button class="x" data-close>×</button>
    <div class="pay">
      <h3>Thanh toán đơn <span style="color:var(--brand)">${esc(cur.code)}</span></h3>
-     <div style="color:var(--muted);font-size:13px">${cur.qty} × ${esc(cur.p.ten)}</div>
+     <div style="color:var(--muted);font-size:13px">${cur.qty} × ${esc(cur.p.ten)}${cur.desc?`<br>${esc(cur.desc)}`:""}</div>
      <div class="total" style="justify-content:center;gap:10px"><span>Cần chuyển:</span><span>${fmt(cur.total)}</span></div>
      ${qr?`<img src="${qr}" alt="QR chuyển khoản" onerror="this.style.display='none'">`:""}
      <div class="info">${bankRows(true,cur.code).replace(/<div class="row"><span>Nội dung CK/,`<div class="row"><span>Số tiền</span><span><b>${cur.total}</b><button class="copy" data-copy="${cur.total}">Copy</button></span></div><div class="row"><span>Nội dung CK`)}</div>
@@ -349,7 +408,7 @@ function paid(){
   if(ORDER_WEBHOOK && !cur.sent){
     cur.sent=true;
     fetch(ORDER_WEBHOOK,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},
-      body:JSON.stringify({code:cur.code,product:cur.p.ten,qty:cur.qty,total:cur.total,name:cur.name,contact:"'"+cur.contact,note:cur.note})}).catch(()=>{});
+      body:JSON.stringify({code:cur.code,product:cur.p.ten+(cur.desc?" ["+cur.desc+"]":""),qty:cur.qty,total:cur.total,name:cur.name,contact:"'"+cur.contact,note:cur.note})}).catch(()=>{});
   }
   $("#dlg").innerHTML=`
    <button class="x" data-close>×</button>
@@ -375,6 +434,10 @@ document.addEventListener("click",e=>{
   if(t.dataset.copy){ navigator.clipboard?.writeText(t.dataset.copy).then(()=>toast("Đã copy")).catch(()=>{}); }
 });
 document.addEventListener("input",e=>{ if(e.target.id==="qty") setQty(e.target.value); });
+document.addEventListener("change",e=>{
+  const m={selTh:"th",selLoai:"loai",selGt:"gt",selNgay:"ngay"}[e.target.id];
+  if(m){ cur[m]=Number(e.target.value); setQty(cur.qty); }
+});
 $("#q").addEventListener("input",e=>{search=e.target.value;renderGrid();});
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeModal(); });
 function closeModal(){ $("#modal").classList.remove("open"); }
